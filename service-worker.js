@@ -1,4 +1,4 @@
-var cacheName = 'PWAfor17coding-v2';
+var cacheName = 'PWAfor17coding-v3';
 var filesToCache = [
   '/',
   '/index.html',

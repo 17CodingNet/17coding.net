@@ -1,4 +1,4 @@
-var cacheName = 'PWAfor17coding';
+var cacheName = 'PWAfor17coding-v2';
 var filesToCache = [
   '/',
   '/index.html',
@@ -62,6 +62,21 @@ self.addEventListener('activate', function(e) {
 
 self.addEventListener('fetch', function(e) {
   console.log('[ServiceWorker] Fetch', e.request.url);
+  // 页面导航用网络优先，保证部署更新后能拿到最新 HTML；离线时回退到缓存
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request).then(function(response) {
+        var copy = response.clone();
+        caches.open(cacheName).then(function(cache) {
+          cache.put(e.request, copy);
+        });
+        return response;
+      }).catch(function() {
+        return caches.match(e.request) || caches.match('/index.html');
+      })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(function(response) {
       return response || fetch(e.request);

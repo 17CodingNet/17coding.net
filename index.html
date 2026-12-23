@@ -7,6 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!--link rel="stylesheet" type="text/css" href="css/materialize.min.css" media="screen,projection"-->
   <link rel="stylesheet" type="text/css" href="css/materialize.min.css" media="screen">
+  <style>
+    /* 覆盖 materialize 的固定高度，让页脚能容纳多行版权与备案信息 */
+    footer.page-footer .footer-copyright { height: auto; min-height: 50px; line-height: 1.8; padding: 12px 0; }
+  </style>
   <link rel="manifest" href="/manifest.json">
   <!-- Add to home screen for Safari on iOS -->
   <meta name="apple-mobile-web-app-capable" content="yes">
